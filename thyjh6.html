@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:'DM Sans', Arial, sans-serif;
+    background:linear-gradient(135deg,#f7f6f2,#e8eff5);
+}
+
+h1,h2{font-family:'Cormorant Garamond', serif;}
+
+header{
+    background:#efe9dd;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{font-size:28px;}
+
+.cart-icon{
+    cursor:pointer;
+    background:#6f8fa6;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:20px;
+}
+
+.container{width:1200px;margin:40px auto}
+
+.card{
+    background:#fff;
+    padding:40px;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    margin-bottom:25px;
+}
+
+h2{margin-bottom:20px}
+
+button{
+    padding:12px 20px;
+    border:2px solid #6f8fa6;
+    border-radius:10px;
+    cursor:pointer;
+    background:#fff;
+    color:#6f8fa6;
+    margin:6px;
+    transition:0.2s;
+}
+button:hover,
+button:active{
+    background:#6f8fa6;
+    color:#fff;
+}
+button:hover{
+    background:#6f8fa6;
+    color:#fff;
+}
+button:active{
+    background:#6f8fa6;
+    color:#fff;
+}
+
+button.secondary{
+    background:#fff;
+    border:2px solid #6f8fa6;
+    color:#6f8fa6;
+}
+
+button.option.active{background:#6f8fa6;color:#fff}
+
+.hidden{display:none}
+.grid{display:flex;flex-wrap:wrap;gap:15px}
+
+.pro{width:30%;border:1px solid #eee;border-radius:12px;padding:18px;cursor:pointer}
+.pro:hover{background:#eef3f7}
+
+.cart-item{padding:14px;border-bottom:1px solid #eee}
+
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:15px}
+.day{padding:12px;text-align:center;background:#f5f3ef;border-radius:8px;cursor:pointer}
+.day.active{background:#6f8fa6;color:#fff}
+
+.slot{padding:16px;border-radius:12px;margin-bottom:12px;background:#f4f6f8;cursor:pointer}
+.slot.active{background:#6f8fa6;color:#fff}
+
+.checkout-box{
+    margin-top:20px;
+    padding:20px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#f8fafc,#eef3f7);
+    border:1px solid #d9e2ec;
+}
+
+.payment-options{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+.payment-card{
+    flex:1;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    background:#fff;
+    cursor:pointer;
+    text-align:center;
+}
+.payment-card.active{
+    background:#6f8fa6;
+    color:#fff;
+    border-color:#6f8fa6;
+}
+
+.group-box{
+    margin-top:15px;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    background:#fafafa;
+}
+
+.toggle-group{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+.toggle-group button.active{
+    background:#6f8fa6;
+    color:#fff;
+}
+
+.cart-toggle{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+.cart-toggle button{
+    flex:1;
+    background:#f5f3ef;
+    color:#000;
+    border:1px solid #ddd;
+}
+.cart-toggle button.active{
+    background:#6f8fa6;
+    color:#fff;
+}
+
+.small-note{
+    font-size:12px;
+    color:#777;
+    margin-top:5px;
+}
+header {
+    background:#efe9dd;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header-actions{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.icon-btn{
+    background:#6f8fa6;
+    border:none;
+    padding:10px 16px;
+    border-radius:20px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff; /* important */
+    font-size:14px;
+}
+
+.icon-btn img{
+    width:22px;
+    height:22px;
+    display:block;
+}
+
+.icon-btn:hover{
+    background:#5e7f95;
+}
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:transparent; /* removes brown look */
+}
+
+.title{
+    font-family:'Cormorant Garamond', serif;
+    font-size:28px;
+}
+
+.header-actions{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+</style>
+</head>
+
+<body>
+
+
+
+<div class="topbar">
+    <div class="title"></div>
+
+    <div class="header-actions">
+        <button class="icon-btn" onclick="openAppointments()">Appointments</button>
+
+        <div class="icon-btn" onclick="openCart()">
+            <img src="https://png.pngtree.com/png-clipart/20230504/original/pngtree-shopping-cart-line-icon-png-image_9137796.png">
+        </div>
+    </div>
+</div>
+   
+
+
+<div class="container">
+
+<div id="msg"></div>
+
+
+
+<div id="step1" class="card">
+<h2>Choose Appointment Type</h2>
+<button type="button" onclick="selectType('Individual', this)">Individual</button>
+<button type="button" onclick="selectType('Group', this)">Group</button>
+
+<div id="groupOption" class="hidden group-box">
+    <label>For:</label>
+    <div class="toggle-group">
+        <button type="button" id="btnMe" onclick="setGroupFor('me')">Me</button>
+        <button type="button" id="btn" onclick="setGroupFor('other')">Other</button>
+    </div>
+
+    
+
+    <input type="text" id="otherName" placeholder="name (optional)" class="hidden" style="margin-top:10px;padding:10px;width:100%;">
+
+    <br><button type="button" onclick="next('step2')">Continue</button>
+</div>
+</div>
+
+<div id="step2" class="card hidden">
+<button type="button" class="secondary" onclick="back('step1','step2')">Back</button>
+<h2>Select Category</h2>
+<div class="grid">
+<button type="button" onclick="selectCategory('Hair')">Hair</button>
+<button type="button" onclick="selectCategory('Nails')">Nails</button>
+<button type="button" onclick="selectCategory('Spa')">Spa</button>
+</div>
+</div>
+
+<div id="step3" class="card hidden">
+<button type="button" class="secondary" onclick="back('step2','step3')">Back</button>
+<h2 id="catTitle"></h2>
+<div id="services" class="grid"></div>
+</div>
+
+<div id="step4" class="card hidden">
+<button type="button" class="secondary" onclick="back('step3','step4')">Back</button>
+<h2>Select Professional</h2>
+<div id="pros" class="grid"></div>
+</div>
+
+<div id="cartPage" class="card hidden">
+<button type="button" class="secondary" onclick="back('step1','cartPage'); resetGroup()">Back</button>
+
+<h2>Your Cart</h2>
+
+<div class="cart-toggle">
+<button type="button" onclick="filterCart('Individual',this)">Individual Cart</button>
+<button type="button" onclick="filterCart('Group',this)">Group Cart</button>
+</div>
+
+<div id="cart"></div>
+
+<button id="proceedBtn" type="button" onclick="goSchedule()" disabled>Proceed</button>
+</div>
+
+<div id="schedulePage" class="card hidden">
+<button type="button" class="secondary" onclick="backToCart()">Back</button>
+<h2>Pick Schedule</h2>
+
+<div id="summary" class="checkout-box"></div>
+
+<div class="calendar-grid" id="calendar"></div>
+<div id="slots"></div>
+
+<div class="checkout-box">
+<h3>Mode of Payment</h3>
+<div class="payment-options">
+<div class="payment-card" onclick="selectPayment(this,'Cash')">Cash</div>
+<div class="payment-card" onclick="selectPayment(this,'GCash')">GCash</div>
+<div class="payment-card" onclick="selectPayment(this,'Card')">Card</div>
+</div>
+</div>
+
+<button type="button" onclick="confirmBooking()">Confirm</button>
+
+<div id="bookingsList" class="checkout-box"></div>
+</div>
+
+
+
+</div>
+<div id="appointmentsPage" class="card hidden">
+    <button type="button" class="secondary" onclick="back('step1','appointmentsPage')">Back</button>
+    <h2>Appointments</h2>
+
+    <div id="appointmentsList"></div>
+</div>
+
+<script>
+let individualCart=[];
+let groupCart=[];
+let bookings=[];
+
+let selectedType='Individual';
+let selectedCategory='';
+let selectedService='';
+let selectedDate='';
+let selectedTime='';
+let selectedItems=[];
+let groupFor='me';
+let selectedPayment='Cash';
+
+function selectType(type, el){
+    selectedType=type;
+    document.querySelectorAll('#step1 button').forEach(b=>b.classList.remove('active'));
+    el.classList.add('active');
+
+    if(type==='Group'){
+        document.getElementById('groupOption').classList.remove('hidden');
+        setGroupFor('me'); // default fix
+    } else {
+        document.getElementById('groupOption').classList.add('hidden');
+        resetGroup();
+        next('step2');
+    }
+}
+
+function setGroupFor(val){
+    groupFor=val;
+    document.getElementById('btnMe').classList.remove('active');
+    document.getElementById('btn').classList.remove('active');
+
+    if(val==='me'){
+        document.getElementById('btnMe').classList.add('active');
+        document.getElementById('otherName').classList.add('hidden');
+    } else {
+        document.getElementById('btn').classList.add('active');
+        document.getElementById('otherName').classList.remove('hidden');
+    }
+}
+
+function resetGroup(){
+    groupFor='me';
+    document.getElementById('btnMe').classList.remove('active');
+    document.getElementById('btn').classList.remove('active');
+    document.getElementById('otherName').value='';
+    document.getElementById('otherName').classList.add('hidden');
+}
+
+function selectPayment(el,val){
+    selectedPayment=val;
+    document.querySelectorAll('.payment-card').forEach(p=>p.classList.remove('active'));
+    el.classList.add('active');
+}
+
+const services={
+"Hair":["Haircut","Color","Highlights"],
+"Nails":["Manicure","Pedicure"],
+"Spa":["Massage","Facial"]
+};
+
+const pros={
+"Hair":[{name:"Anna Cruz",role:"Hairstylist",price:500}],
+"Nails":[{name:"Liza Santos",role:"Nail Technician",price:300}],
+"Spa":[{name:"John Lim",role:"Massage Therapist",price:600}]
+};
+
+function next(id){
+    document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+}
+
+function back(show,hide){
+    document.getElementById(show).classList.remove('hidden');
+    document.getElementById(hide).classList.add('hidden');
+}
+
+function selectCategory(cat){
+    selectedCategory=cat;
+    next('step3');
+    document.getElementById('catTitle').innerText=cat;
+
+    let html='';
+    services[cat].forEach(s=>{
+        html+=`<button type='button' onclick="chooseService('${s}')">${s}</button>`;
+    });
+    document.getElementById('services').innerHTML=html;
+}
+
+function chooseService(s){
+    selectedService=s;
+    next('step4');
+
+    let html='';
+    pros[selectedCategory].forEach(p=>{
+        html+=`<div class='pro' onclick="addToCart('${p.name}','${p.role}',${p.price})">
+        <b>${p.name}</b><br>${p.role}<div>₱${p.price}</div></div>`;
+    });
+    document.getElementById('pros').innerHTML=html;
+}
+
+function addToCart(name,role,price){
+    let item={type:selectedType,category:selectedCategory,service:selectedService,pro:name,price:price,groupFor:groupFor};
+
+    if(selectedType==='Individual') individualCart.push(item);
+    else groupCart.push(item);
+
+    renderCart(selectedType);
+}
+
+function renderCart(filter){
+    next('cartPage');
+
+    let list = filter==='Group' ? groupCart : individualCart;
+
+    let html='';
+    list.forEach((c,i)=>{
+        html+=`<div class='cart-item'>
+        <input type='checkbox' checked onchange='checkSelection()' id='item${i}'>
+        ${c.type} - ${c.category} - ${c.service} (${c.pro}) - ₱${c.price}
+        </div>`;
+    });
+
+    document.getElementById('cart').innerHTML=html;
+    checkSelection();
+
+    document.querySelectorAll('.cart-toggle button').forEach(b=>b.classList.remove('active'));
+}
+
+function filterCart(type,el){
+    renderCart(type);
+    el.classList.add('active');
+}
+
+function checkSelection(){
+    let checks=document.querySelectorAll('#cart input:checked');
+    document.getElementById('proceedBtn').disabled = checks.length===0;
+}
+
+function openCart(){renderCart(selectedType);}
+
+function goSchedule(){
+    selectedItems=[];
+
+    let list = selectedType==='Individual' ? individualCart : groupCart;
+
+    document.querySelectorAll('#cart input:checked').forEach(cb=>{
+        let idx=cb.id.replace('item','');
+        selectedItems.push(list[idx]);
+    });
+
+    next('schedulePage');
+    renderSummary();
+    renderCalendar();
+}
+
+function renderSummary(){
+    let html='<h3>Selected Services</h3>';
+    selectedItems.forEach(c=>{
+        html+=`<div>${c.service} - ${c.pro} (₱${c.price})</div>`;
+    });
+    document.getElementById('summary').innerHTML=html;
+}
+
+function backToCart(){next('cartPage');}
+
+function renderCalendar(){
+    let html='';
+    for(let i=1;i<=30;i++){
+        html+=`<div class='day' onclick="selectDate(${i},this)">${i}</div>`;
+    }
+    document.getElementById('calendar').innerHTML=html;
+    renderSlots();
+}
+
+function selectDate(d,el){
+    selectedDate=d;
+    document.querySelectorAll('.day').forEach(x=>x.classList.remove('active'));
+    el.classList.add('active');
+}
+
+function renderSlots(){
+    let times=["09:00","10:00","11:00","13:00","14:00"];
+    let html='';
+    times.forEach(t=>{
+        html+=`<div class='slot' onclick="selectTime('${t}',this)">${t}</div>`;
+    });
+    document.getElementById('slots').innerHTML=html;
+}
+
+function selectTime(t,el){
+    selectedTime=t;
+    document.querySelectorAll('.slot').forEach(s=>s.classList.remove('active'));
+    el.classList.add('active');
+}
+
+function confirmBooking(){
+    if(!selectedDate||!selectedTime){alert('Select schedule');return;}
+
+    let list = selectedType==='Individual' ? individualCart : groupCart;
+
+    selectedItems.forEach(item=>{
+        let index=list.indexOf(item);
+        if(index>-1) list.splice(index,1);
+    });
+
+    bookings.push({items:[...selectedItems],date:selectedDate,time:selectedTime,payment:selectedPayment});
+
+    renderBookings();
+    renderCart(selectedType);
+}
+
+function renderBookings(){
+    let html = '<h3>All Appointments</h3>';
+
+    if(bookings.length === 0){
+        html += '<div class="small-note">No appointments yet.</div>';
+    } else {
+        bookings.forEach((b, i)=>{
+            html += `
+            <div class="checkout-box">
+                <b>Appointment ${i+1}</b><br>
+                <div><b>Date:</b> ${b.date}</div>
+                <div><b>Time:</b> ${b.time}</div>
+                <div><b>Payment:</b> ${b.payment}</div>
+                <div style="margin-top:8px;"><b>Services:</b></div>
+            `;
+
+            b.items.forEach(it=>{
+                html += `<div>- ${it.service} with ${it.pro} (₱${it.price})</div>`;
+            });
+
+            html += `</div>`;
+        });
+    }
+
+    document.getElementById('bookingsList').innerHTML = html;
+}
+
+function openAppointments(){
+    next('appointmentsPage');
+    renderAppointments();
+}
+function renderAppointments(){
+    let html = '';
+
+    if(bookings.length === 0){
+        html = '<div class="small-note">No appointments yet.</div>';
+    } else {
+        bookings.forEach((b, i)=>{
+            html += `
+            <div class="checkout-box">
+                <b>Appointment ${i+1}</b><br>
+                <div><b>Date:</b> ${b.date}</div>
+                <div><b>Time:</b> ${b.time}</div>
+                <div><b>Payment:</b> ${b.payment}</div>
+                <div style="margin-top:8px;"><b>Services:</b></div>
+            `;
+
+            b.items.forEach(it=>{
+                html += `<div>- ${it.service} with ${it.pro} (₱${it.price})</div>`;
+            });
+
+            html += `</div>`;
+        });
+    }
+
+    document.getElementById('appointmentsList').innerHTML = html;
+}
+</script>
+
+</body>
+</html>
